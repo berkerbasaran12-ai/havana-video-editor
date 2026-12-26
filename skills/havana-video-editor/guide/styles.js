@@ -1,5 +1,5 @@
 window.STYLES={
- "updated": "2026-11-15",
+ "updated": "2026-12-06",
  "cats": [
   {
    "id": "H",
@@ -15,7 +15,10 @@ window.STYLES={
     { "code": "H7", "name": "Logoların fırladığı soru", "what": "Sorduğun soru ilk kareden itibaren ekranın üst kısmında. Markanın adı geçtiğinde logolar birlikte fırlar. Metin ilk sahne değişiminde çıkar." },
     { "code": "H8", "name": "El yazısı etiket + kalın küçük harf", "what": "Düz sarı zemin üzerinde küçük el yazısı büyük harfli bir satır (\"işin sırrı\") ve altında kalın küçük harfli bir başlık (\"claude ile kurgu.\"); videon bir kart olarak altta, üzerinde gerçek bir yorum balonu." },
     { "code": "H9", "name": "Üstü çizili logo, yanında yenisi", "what": "Üstte yan yana iki uygulama ikonu: eski aracın logosu kırmızı X ile çizili, yenisi temiz. Tek kelime söylemeden \"bu, onun yerini alıyor\" der." },
-    { "code": "H10", "name": "İki ağırlıklı başlık", "what": "Kalın büyük harfli bir satır ve altında ince, dar serif büyük harfli bir satır (\"VERİMLİ BİR / YAPAY ZEKÂ GÜNÜ\"), ilk kareden itibaren üstte ortada; yaklaşık 3 saniye sonra yukarı kalkıp çıkar." }
+    { "code": "H10", "name": "İki ağırlıklı başlık", "what": "Kalın büyük harfli bir satır ve altında ince, dar serif büyük harfli bir satır (\"VERİMLİ BİR / YAPAY ZEKÂ GÜNÜ\"), ilk kareden itibaren üstte ortada; yaklaşık 3 saniye sonra yukarı kalkıp çıkar." },
+    { "code": "H11", "name": "Katmanlı serif başlık", "what": "Küçük grotesk bir satır, altında dev bir serif kelime ve italik serif bir satır; göğüs hizasında, sen söyledikçe kurulur. Dev kelime harf harf yazılır, harfler önce kırmızı gelip kreme döner." },
+    { "code": "H12", "name": "Bantlı iki fontlu başlık", "what": "Üstte kalın grotesk ve italik serif karışık bir satır, altında renkli bir bandın içinde ikinci satır. Yazı harf harf gelir, bant soldan sağa açılır; başlık sonra küçülüp bölüm başlığı olur." },
+    { "code": "H13", "name": "Sayı rozetli kanca", "what": "Kafanın üstüne koyu cam bir rozet düşer, içindeki semboller slot makinesi gibi akıp oturur. Rozet sönünce yerine kesik halkalı 1-2-3 rozetleri üçer kare arayla gelir; kaç madde anlatılacağı baştan belli olur." }
    ]
   },
   {
@@ -48,7 +51,9 @@ window.STYLES={
     { "code": "L6", "name": "Kafa üstü yazı tahtası", "what": "Kadraj alçak; bütün metin kafanın üstündeki boş duvarda durur. Vücudunun üstünde hiçbir şey yok." },
     { "code": "L7", "name": "Üç düzen dönüşümlü", "what": "Üstte kanıtlı bölünmüş ekran, tek büyük kelimeyle yüzün ve tam ekran kanıt arasında dönülür. Her yeni fikirde geçiş yapılır." },
     { "code": "L8", "name": "Polaroid anlatıcı", "what": "Ekran (Claude penceresi, ham video) ana kart olur, sen köşedeki küçük eğik bir polaroidin içinden konuşursun. Bir süreci göstermek için harika." },
-    { "code": "L9", "name": "Öncesi / Sonrası yan yana", "what": "Solda küçük, etiketli bir Öncesi kartı, sağda büyük bir Sonrası kartı, ikisi de oynar; yumuşak desenli bir zeminde \"Kurgulayan\" başlığıyla." }
+    { "code": "L9", "name": "Öncesi / Sonrası yan yana", "what": "Solda küçük, etiketli bir Öncesi kartı, sağda büyük bir Sonrası kartı, ikisi de oynar; yumuşak desenli bir zeminde \"Kurgulayan\" başlığıyla." },
+    { "code": "L10", "name": "Tam ekran split ↔ yakın plan", "what": "Grafik üstte, sen altta, ikisi de kenardan kenara (güvenli alan payı yok). Birkaç saniyede bir grafiksiz yakın plana sert kesilir, sonra split'e dönülür; grafik tarafında sayaç ve çizgiler oynamaya devam eder." },
+    { "code": "L11", "name": "Editoryal liste sahnesi", "what": "Tam ekran açık krem zemin: kesik çizginin üstünde dev serif bir numara, altında küçük bir söz satırı ve siyah-beyaz bir fotoğraf kartı (fotoğraf senden). Numara çizginin altından yükselir, fotoğraf sağdan kayar, söz kelime kelime gelir, bütün sahne çok yavaş yukarı süzülür." }
    ]
   },
   {
@@ -60,9 +65,13 @@ window.STYLES={
     { "code": "P2", "name": "Resmî tanıtım görüntüsü", "what": "Şirketin kendi lansman videosundan 2–5 saniyelik parçalar, etiketli." },
     { "code": "P3", "name": "Dev sayaç", "what": "İstatistiği söylediğinde kafanın arkasında büyük bir sayı artarak sayar." },
     { "code": "P4", "name": "Sosyal medya gönderisi kartı", "what": "Gerçek gönderi (X, Threads, LinkedIn) havada süzülen bir kart olarak." },
+    { "code": "P5", "name": "Sayan hesap kartları", "what": "Koyu zeminde alt alta profil satırları (profil resmi, kullanıcı adı, platform, takipçi sayısı). Satırlar sağdan üçer kare arayla kayar, soldan ince kırmızı bir bağlantı çizgisi çizilir, sayılar yaklaşık 1,8 saniyede yavaşlayarak gerçek değere ulaşır. Profil resmi yoksa insan ikonu durur." },
     { "code": "P6", "name": "Kişisel arşiv", "what": "İlgili cümlede gerçek eski videoların ve fotoğrafların (ilk videoların, ekibin, etkinlikler). Elindeki en güçlü insani işaret." },
     { "code": "P7", "name": "İmleçli kanıt", "what": "Gerçek araç ya da tablo, ekran kaydıyla; bir imleç sayıyı gösterir. Küçük bir kaynak etiketi." },
-    { "code": "P8", "name": "Ekranda parmak", "what": "Telefonla çekilmiş bir dizüstü ya da monitör; parmağın gerçek bakiyeni ya da sonucunu gösterir." }
+    { "code": "P8", "name": "Ekranda parmak", "what": "Telefonla çekilmiş bir dizüstü ya da monitör; parmağın gerçek bakiyeni ya da sonucunu gösterir." },
+    { "code": "P9", "name": "Ödeme / kayıt satırları", "what": "Göğüs hizasında beyaz kayıt satırları (\"Yeni kayıt · … Başarılı\"). Elinin arkasından bulanık ve saydam yükselir, ikişer üçer kare arayla netleşip oturur. Metin senin gerçek kayıtlarından ya da konudan; tutar uydurulmaz." },
+    { "code": "P10", "name": "Büyüyen sonuç kartı", "what": "Koyu bir kartta büyük bir sonuç rakamı ve yukarı kıvrılan yeşil çizgi. Kart sağdan bulanık kayarak girer, rakam hızlanarak sayar (1x → 10x), çizgi rakamla birlikte çizilir ve ucunda nokta parlar." },
+    { "code": "P11", "name": "Akan profil duvarı", "what": "Müşteri profilleri tam ekran bir liste olarak hareket bulanıklığıyla hızla yukarı akar, yaklaşık 0,9 saniyede yavaşlayıp durur. Profil resmi yoksa insan ikonu durur." }
    ]
   },
   {
@@ -93,7 +102,24 @@ window.STYLES={
     { "code": "V21", "name": "El yazısı oklu notlar", "what": "Karta doğru çizilmiş bir okla küçük el yazısı büyük harfli notlar (\"önce\"). Kendi işine not düşüyormuşsun gibi hissettirir." },
     { "code": "V22", "name": "Sabitlenmiş yorum bandı", "what": "Bütün video boyunca üstte sabit duran küçük, el yazısı tek satır (çağrın); ilk saniyeden itibaren işe yarar." },
     { "code": "V23", "name": "Sonuç ızgarası", "what": "Üst üste iki sıra sonuç (\"Yeni Video\" üstte, \"Ham Video\" altta), her saniye değişerek birçok örnekte işe yaradığını gösterir." },
-    { "code": "V24", "name": "Nesne + dallanan notlar", "what": "Sert kesmeyle açık renkli, kenarları hafif griye kararan tam ekran bir sahne. Konuyu anlatan büyük, parlak bir nesne ekranı dolduracak kadar büyük gelip küçülerek (zoom out) yerine oturur; altında küçük harfli tek bir satır (\"paragrafta önemli olan..\"), vurgu renkle değil sadece kalınlıkla. Satırdan ince siyah kavisli dallar sen her noktayı söyledikçe çizilir, her dalın ucunda kısa bir not ya da soru. Not kadar dal, boş dal yok. Ses devam eder, altyazı yok; sert kesmeyle geri dönülür." }
+    { "code": "V24", "name": "Nesne + dallanan notlar", "what": "Sert kesmeyle açık renkli, kenarları hafif griye kararan tam ekran bir sahne. Konuyu anlatan büyük, parlak bir nesne ekranı dolduracak kadar büyük gelip küçülerek (zoom out) yerine oturur; altında küçük harfli tek bir satır (\"paragrafta önemli olan..\"), vurgu renkle değil sadece kalınlıkla. Satırdan ince siyah kavisli dallar sen her noktayı söyledikçe çizilir, her dalın ucunda kısa bir not ya da soru. Not kadar dal, boş dal yok. Ses devam eder, altyazı yok; sert kesmeyle geri dönülür." },
+    { "code": "V25", "name": "Rakam + italik madde", "what": "Göğüs hizasında dev renkli bir rakam ve yanında italik kalın büyük harfli madde adı. Rakam iki karede soldan gelir; yaklaşık bir saniye sonra kelime hız iziyle kayarak açılır." },
+    { "code": "V26", "name": "Sekmeli bölüm kartı + aktif madde", "what": "Renkli sekmeli koyu kartlar alt alta. Konuşulan kartın üzerinden bir ışık süpürür, kart netleşip hafif büyür; diğerleri bulanık ve soluk kalır." },
+    { "code": "V28", "name": "İkon tepsisi", "what": "Kafanın üstünde kesik çerçeveli küçük kutular bir tepside birikir, her madde için bir ikon. Her kutu bulanıktan büyüyerek iki karede oturur; maddenin adı göğüste italik yazılır." },
+    { "code": "V29", "name": "Kalabalıktan tek kişi", "what": "Kişi ikonlarından bir ızgara alttan yükselir, kamera yavaşça yaklaşır. İçlerinden biri kesik kırmızı halkayla seçilir ve kesik çizgiyle bir etikete bağlanır (\"Satın almasını istediğin kişi\")." },
+    { "code": "V30", "name": "Renk değiştiren ızgara", "what": "Başlıkta bir sayı (\"100 kişi\"), altında küçük kişi ikonlarından bir ızgara. Satırlar soldan üçer kare arayla dolar; sonuç söylenince sadece doğru oran tek karede yeşile döner ve iki kez yanıp söner." },
+    { "code": "V31", "name": "Aç/kapa süreç listesi", "what": "Koyu satırlarda süreç adımları, sağda aç/kapa anahtarları. Konuşulan satır ışık süpürmesiyle parlar ve büyür, anahtarı yaklaşık 0,15 saniyede açılıp maviye döner." },
+    { "code": "V32", "name": "Köşe parantezli ikonlar", "what": "Yazısız, köşe parantezli kutularda parlayan ikonlar. Her biri sözle birlikte %70'ten sekerek büyür, sarı parıltı bir an güçlenip oturur." },
+    { "code": "V33", "name": "Kırılan akış", "what": "Dikey bir akışta düğümler alt alta, aralarındaki çizgi aşağı doğru çizilir. Sorunlu düğüm kırmızı gelir; altındaki çizgi kopar, alt parça düşer ve son düğüm söner." },
+    { "code": "V34", "name": "Tanım kartı", "what": "Küçük bir üst etiket ve tırnak içinde büyük bir söz taşıyan kartlar alt alta. Her kart alttan bulanıktan netleşir, sahne sürekli yavaşça yukarı kayar." },
+    { "code": "V35", "name": "Belge üstünde işaretleme", "what": "Bir belgenin üstünde satırlar renkle vurgulanır. Her vurgudan kesik bir çizgi yaklaşık 6 karede çizilir ve ucuna bir etiket sekerek oturur." },
+    { "code": "V36", "name": "Duygu kartları", "what": "Etiketli görsel kartlar yan yana (görsel ya da video senden). İlki ortadan küçük ve bulanık büyür, diğerleri sağdan kayar, sonuncusu kırmızı çerçeveyle öne çıkar." },
+    { "code": "V37", "name": "Önce / sonra karşıtlığı", "what": "Siyah-beyaz \"bugün\" çerçevesi ile renkli \"hedef\" çerçevesi yan yana (görseller senden). Kamera sağa kayar, \"bugün\" çerçeveden çıkar, \"hedef\" büyür ve etiketi yeşil parlar." },
+    { "code": "V38", "name": "Neon çizgi sembolü", "what": "Koyu zeminde tek bir neon sembol (döngü, ok, kalp gibi) yaklaşık 0,7 saniyede çizilir, bir kez ışık nabzı atar, sonra çizginin üstünde beyaz bir ışık izi dolaşır." },
+    { "code": "V39", "name": "Spot halkası", "what": "Ekrandaki bir arayüzün tek bölgesi kırmızı bir daireyle aydınlatılır. Nokta belirir, yaklaşık 0,2 saniyede hafif taşarak açılır, sonra büyüyüp saydamlaşır." },
+    { "code": "V40", "name": "Ürün + fiyat kutusu → sayaç", "what": "Kesik çerçeveli bir kutuda ürün görseli ve fiyatı yukarıdan düşüp yaklaşık 3 karede oturur. Kutu sönünce dağınık rakamlar toplanıp dev bir sayaç kurar." },
+    { "code": "V41", "name": "Yorum çubuğu çağrısı", "what": "Göğüs hizasında bir yorum çubuğu soldan bulanık kayar, anahtar kelime harf harf yazılır ve gönder butonu parlar." },
+    { "code": "V42", "name": "Doküman ızgarası çağrısı", "what": "\"Yorumlara … yaz\" başlığı ve renkli bant içinde vaat (\"kontrol listesini al\"). Altında belge küçük resimleri dağınık belirip bir ızgaraya toplanır; başlık harf harf yazılır, bant büyür." }
    ]
   },
   {
@@ -138,7 +164,10 @@ window.STYLES={
     { "code": "X17", "name": "Cam yazı", "what": "Kafanın arkasında dev, buzlu camdan bir kelime durur ve odayı içinden kırarak gösterir." },
     { "code": "X18", "name": "İkonlu hafıza kartları", "what": "Sonrası kartının içinde, her birinde parlak 3D bir nesne olan krem kartlar çevrilir (daktilo = Altyazı, kamera = Ara görüntü, film makarası = Animasyon), serif bir etiketle." },
     { "code": "X19", "name": "Karanlık odada monitör", "what": "Bütün anlatım, karanlık bir odada parlayan klavyeli bir monitörde oynar; ekranda sade çizimler, altta sabit serif bir başlık." },
-    { "code": "X20", "name": "Siyah-beyaz grafik bloğu", "what": "Ana mesaj, kancadan hemen sonra 8–12 saniyelik tek bir tam ekran blokta anlatılır, sonra bir daha grafik gelmez. Önce koyu bir sahne, sert kesmeyle beyaz bir sahne; her birinde tek bir yumuşak 3D gri nesne (göz, kâğıt, soru işareti) ve sen konuştukça kurulan yazı: ince yazı, anahtar kelime kalın, her satırda tek bir büyük serif italik kelime. Kamera sürekli yavaşça yukarı kayar ve yakınlaşır. Son sahneye nesnenin içinden geçilerek varılır. Çıkıştan hemen önce hafif renk kayması. Ses devam eder, blokta altyazı yok." }
+    { "code": "X20", "name": "Siyah-beyaz grafik bloğu", "what": "Ana mesaj, kancadan hemen sonra 8–12 saniyelik tek bir tam ekran blokta anlatılır, sonra bir daha grafik gelmez. Önce koyu bir sahne, sert kesmeyle beyaz bir sahne; her birinde tek bir yumuşak 3D gri nesne (göz, kâğıt, soru işareti) ve sen konuştukça kurulan yazı: ince yazı, anahtar kelime kalın, her satırda tek bir büyük serif italik kelime. Kamera sürekli yavaşça yukarı kayar ve yakınlaşır. Son sahneye nesnenin içinden geçilerek varılır. Çıkıştan hemen önce hafif renk kayması. Ses devam eder, blokta altyazı yok." },
+    { "code": "X22", "name": "Kahraman 3D sembol", "what": "Yöntemin tamamını temsil eden tek parlak 3D nesne (örneğin dört parçalı bir elmas). Parçalar yaklaşık 0,7 saniyede birleşir, bir nabız atar, etiketler bulanıktan gelir; her bölümde ilgili yüzü yanar." },
+    { "code": "X23", "name": "Kafanın arkasında hayalet sembol", "what": "Arkanda büyük, yarı saydam bir cam sembol (sen önde, kesik olarak). Saydamdan belirip yaklaşık 0,6 saniyede hafif büyür, 1,5 saniye kadar sonra söner." },
+    { "code": "X24", "name": "Harita ağı", "what": "Koyu bordo zeminde noktalı bir dünya ya da Türkiye haritası. Harita büyük ve sağdan kayarak oturur, şehir noktaları sırayla yanar, kesik çizgilerle merkeze bağlanır; başlık harf harf, kırmızıdan kreme dönerek yazılır." }
    ]
   },
   {
@@ -153,7 +182,9 @@ window.STYLES={
     { "code": "M5", "name": "İki kadrajlı jump cut", "what": "Tek çekim; her cümlede geniş ve yakın kadraj dönüşümlü, duraklamalar sıkı kesilir. Sadece sert kesme." },
     { "code": "M6", "name": "Yüz merkezli zoom", "what": "Kısa vurgu cümlelerinde hızlı %115–120 yakınlaşma, uzun cümlelerde yavaşça yaklaşıp geri açılma. Yüzün hep ortada." },
     { "code": "M7", "name": "Renkli daire geçişi", "what": "Karttan marka renginde bir daire büyüyerek bir sonraki bölüme geçirir. Temiz, bulanıklık yok." },
-    { "code": "M8", "name": "Işık sızmasıyla giriş-çıkış", "what": "Kurgudaki tek renk: grafik bloğunu açan kelimede (\"ama..\") turuncu-kırmızı bir ışık sızması ekranı süpürür, blok bitince sarı-turuncu bir sızma seni konuşmacıya geri taşır. Her biri yaklaşık yarım saniye, zoom-blur yok." }
+    { "code": "M8", "name": "Işık sızmasıyla giriş-çıkış", "what": "Kurgudaki tek renk: grafik bloğunu açan kelimede (\"ama..\") turuncu-kırmızı bir ışık sızması ekranı süpürür, blok bitince sarı-turuncu bir sızma seni konuşmacıya geri taşır. Her biri yaklaşık yarım saniye, zoom-blur yok." },
+    { "code": "M9", "name": "Glitch tarama", "what": "Yatay tarama çizgileri ve bir şeridin yana kaymasıyla görüntü yaklaşık 0,3 saniye bozulur; ardından yeni grafik bulanıktan netleşir. Kurguda en fazla bir iki kez." },
+    { "code": "M10", "name": "Bulanıktan netleşen giriş", "what": "Düz fade yerine: yeni kart ekranın kenarından güçlü bir bulanıklıkla girer, kayarken netleşip oturur (yaklaşık 0,4 saniye). Birden fazla öğe üçer kare arayla gelir." }
    ]
   },
   {
@@ -177,7 +208,9 @@ window.STYLES={
     { "code": "G4", "name": "Apple sadeliği", "what": "Beyaz iOS kartları, buzlu cam, SF Pro, yumuşak gölgeler. Her vuruşta tek ekran. Parlayan yazı, damga ya da neon yok." },
     { "code": "G5", "name": "Sıcak ve zarif", "what": "Yumuşak, sıcak sepya renk ayarı, krem yazılar, ışıldayan parıltılarla tereyağı sarısı tek bir serif italik vurgu satırı. Yörünge efektiyle iyi gider." },
     { "code": "G6", "name": "Karizmatik editoryal", "what": "Oda karartılır, sen aydınlık kalacak şekilde öne çıkarılırsın; camgöbeği ton ve vinyet, gren yok. Stüdyo röportajı gibi geniş plan ile yakın plan dönüşümlü." },
-    { "code": "G7", "name": "Düz sarı zemin", "what": "Bütün video beyaz yazılar ve beyaz kenarlı kartlarla tek bir düz tereyağı sarısı zeminde durur. Hemen tanınan bir seri görünümü." }
+    { "code": "G7", "name": "Düz sarı zemin", "what": "Bütün video beyaz yazılar ve beyaz kenarlı kartlarla tek bir düz tereyağı sarısı zeminde durur. Hemen tanınan bir seri görünümü." },
+    { "code": "G8", "name": "Bordo-krem editoryal", "what": "Koyu bordo ve krem, serif başlıklar, sıcak ve hafif bir renk ayarı. Dergi sayfası havası." },
+    { "code": "G9", "name": "Karanlıkta tek kırmızı", "what": "Siyah, ince noktalı bir tuval; tek vurgu rengi kırmızı ve onun parıltısı, geri kalan her şey gri tonlarında." }
    ]
   }
  ]

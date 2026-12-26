@@ -1,6 +1,6 @@
 ---
 name: analiz
-description: Bir referans videoyu kare kare analiz eder. Yapıyı, geçişleri, ekrandaki grafikleri, altyazıları, fontları ve konumları çözer, sonra bulguları Havana stil kodlarına çevirir. Kullanıcı /havana:analiz yazdığında, "şu referans videoyu analiz et", "bu videoda ne yapılmış", "bu kurguyu çöz" dediğinde kullan. Her şey yerelde çalışır.
+description: Bir referans videoyu kare kare analiz eder. Yapıyı, geçişleri, ekrandaki grafikleri, altyazıları, fontları ve konumları çözer, sonra bulguları Havana stil kodlarına çevirir. Kullanıcı /havana:analiz yazdığında, "şu referans videoyu analiz et", "bu videoda ne yapılmış", "bu kurguyu çöz" dediğinde kullan. Video yüklenmez; transkript için sadece ses OpenAI Whisper API'ye gidebilir.
 argument-hint: <video yolu> [dil: tr|en]
 ---
 
@@ -10,7 +10,7 @@ Kullanıcının verdiği referans videoyu bir kurgucunun gözüyle çözersin: n
 
 İstek: `$ARGUMENTS`. Video yolu yoksa sor. Dil verilmediyse transkripti `auto` ile çıkar.
 
-**Her şey yerelde.** Video hiçbir servise yüklenmez: Gemini yok, watch skill'inin bulut motoru yok. Sadece ffmpeg ve yerel Whisper. Videoyu sadece okursun, değiştirmezsin.
+**Video hiçbir servise yüklenmez:** Gemini yok, watch skill'inin bulut motoru yok. Kareler yerelde ffmpeg ile çıkar. Transkript için sadece mono ses OpenAI Whisper API'ye gider; anahtar yoksa ya da `--transkript yerel` verilirse o da yerelde kalır. Videoyu sadece okursun, değiştirmezsin.
 
 ## 1. Hazırlık
 
@@ -22,9 +22,10 @@ node "<bu skill'in klasörü>/scripts/hazirla.mjs" genel "<video>" "analiz/<vide
 - Script şunları üretir:
   - `bilgi.json`: süre, çözünürlük, fps, 1080 ölçeği, kesme adayları.
   - `genel/sayfa-NN_<baş>-<son>s.jpg`: kontak sayfaları. 6 sütun × 4 satır, soldan sağa okunur. i. karenin zamanı = sayfa başı + i × adım (varsayılan 0.5 s).
-  - `transkript.srt`: Whisper, cümle cümle.
-- Transkript yavaştır (30 saniyelik video ≈ 2–3 dakika). Kullanıcıya bekleme süresini söyle. Acelesi varsa `--transkript yok` ile atla.
-- Transkript çıkmazsa (ffmpeg'de whisper filtresi ya da model yoksa) yedek yol: `npx hyperframes transcribe <video> --json`. Bu da yereldir.
+  - `transkript.srt`: cümle cümle. API kullanıldıysa `transkript.json` içinde kelime zamanları da var.
+- Transkript motoru: OpenAI anahtarı tanımlıysa API, değilse yerel Whisper. Anahtarın yeri `../havana-video-editor/SKILL.md` içindeki **Transkript** bölümünde. `--transkript api|yerel|yok` ile seçilebilir.
+- Yerel Whisper yavaştır (30 saniyelik video ≈ 2–3 dakika); kullanıcıya bekleme süresini söyle.
+- Transkript çıkmazsa hatayı kullanıcıya söyle. API hatasında `--transkript yerel` ile tekrar denenebilir.
 
 ## 2. Kaba yapı
 

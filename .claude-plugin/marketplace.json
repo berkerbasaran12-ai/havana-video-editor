@@ -10,7 +10,7 @@
     {
       "name": "havana",
       "source": "./",
-      "description": "Havana Dijital video sistemi: 109 stil kodlu kurgu, Türkçe görsel rehber ve /havana:analiz ile referans video analizi."
+      "description": "Havana Dijital video sistemi: 142 stil kodlu kurgu, Türkçe görsel rehber ve /havana:analiz ile referans video analizi, /havana:onizleme ile not alınabilen önizleme, OpenAI Whisper ile kelime zamanlı transkript."
     }
   ]
 }

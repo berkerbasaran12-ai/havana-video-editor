@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// /havana:analiz yardımcı script'i. Her şey yerelde, ffmpeg ile çalışır; hiçbir dosya dışarı gönderilmez.
+// /havana:analiz yardımcı script'i. Görüntü analizi yerelde, ffmpeg ile çalışır; video yüklenmez.
+// Transkript için OpenAI anahtarı varsa sadece ses Whisper API'ye gider; yoksa yerel Whisper kullanılır.
 //
-//   node hazirla.mjs genel  <video> [çıktı-klasörü] [--dil tr|en|auto] [--adim 0.5] [--transkript yok]
+//   node hazirla.mjs genel  <video> [çıktı-klasörü] [--dil tr|en|auto] [--adim 0.5] [--transkript api|yerel|yok] [--anahtar <dosya>]
 //       Bilgi, kesme noktaları, transkript ve bütün videonun kontak sayfaları.
 //   node hazirla.mjs yogun  <video> <çıktı-klasörü> <baş> <son> [adım=0.1]
 //       Bir aralığın yoğun kare şeridi (geçişler, kısa efektler için).
@@ -12,6 +13,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { anahtarBul, transkript as apiTranskript } from '../../havana-video-editor/scripts/transkript.mjs';
 
 const [, , cmd, ...rest] = process.argv;
 const flags = {};
@@ -118,8 +120,30 @@ function sheets(video, out, info, adim) {
   return files;
 }
 
-function genel() {
-  const video = args[0];
+// Dönen: { hata, motor }. API hatası sessizce yerele çevrilmez; kullanıcı nedenini görsün.
+async function transkriptAl(video, out, info) {
+  const secim = flags.transkript || 'oto';
+  if (!['oto', 'api', 'yerel', 'yok'].includes(secim)) die('--transkript api | yerel | yok');
+  if (!info.ses) return { hata: 'videoda ses yok' };
+  if (secim === 'yok') return { hata: 'kullanıcı atladı (--transkript yok)' };
+  const dil = flags.dil || 'auto';
+  if (secim !== 'yerel') {
+    try {
+      const anahtar = anahtarBul(flags.anahtar);
+      if (anahtar) {
+        console.log('Transkript: ses OpenAI Whisper API\'ye gönderiliyor...');
+        await apiTranskript(video, out, { dil, anahtar });
+        return { hata: null, motor: 'OpenAI Whisper API' };
+      }
+      if (secim === 'api') return { hata: 'OpenAI anahtarı bulunamadı' };
+    } catch (e) { return { hata: e.message }; }
+  }
+  console.log('Transkript yerelde çıkarılıyor (işlemcide çalışır; 30 sn video ≈ 2–3 dk)...');
+  return { hata: transcribe(video, out, dil), motor: 'yerel Whisper' };
+}
+
+async function genel() {
+  const video = args[0] && path.resolve(args[0]); // ffmpeg çıktı klasöründe çalışıyor, göreli yol orada bulunamaz
   if (!video || !fs.existsSync(video)) die('Video bulunamadı: ' + video);
   const out = path.resolve(args[1] || path.join('analiz', slug(path.parse(video).name)));
   fs.mkdirSync(out, { recursive: true });
@@ -128,16 +152,14 @@ function genel() {
   const kesimler = cuts(video, out);
   const sayfalar = sheets(video, out, info, adim);
   console.log(`Kesme ve kontak sayfaları hazır: ${out}`);
-  const tErr = !info.ses ? 'videoda ses yok'
-    : flags.transkript === 'yok' ? 'kullanıcı atladı (--transkript yok)'
-    : (console.log('Transkript çıkarılıyor (Whisper işlemcide çalışır; 30 sn video ≈ 2–3 dk)...'), transcribe(video, out, flags.dil || 'auto'));
-  const bilgi = { video: path.resolve(video), ...info, olcek_1080: Math.round((1080 / info.genislik) * 1000) / 1000, kontak: { adim, sutun: 6, satir: 4, sayfalar }, kesimler, transkript: tErr ? null : 'transkript.srt', transkript_hatasi: tErr };
+  const { hata: tErr, motor } = await transkriptAl(video, out, info);
+  const bilgi = { video: path.resolve(video), ...info, olcek_1080: Math.round((1080 / info.genislik) * 1000) / 1000, kontak: { adim, sutun: 6, satir: 4, sayfalar }, kesimler, transkript: tErr ? null : 'transkript.srt', transkript_motoru: tErr ? null : motor, transkript_hatasi: tErr };
   fs.writeFileSync(path.join(out, 'bilgi.json'), JSON.stringify(bilgi, null, 2));
   console.log(`Çıktı: ${out}`);
   console.log(`Süre ${fmt(info.sure)} s · ${info.genislik}×${info.yukseklik} · ${info.fps} fps · ses ${info.ses ? 'var' : 'yok'}`);
   console.log(`Kesme adayları (${kesimler.length}): ${kesimler.map((k) => (k.son - k.bas >= 0.2 ? `${k.bas}–${k.son} (geçiş?)` : k.t)).join(', ') || '-'}`);
   console.log(`Kontak sayfaları (her kare ${adim} s, 6×4): ${sayfalar.join(', ')}`);
-  console.log(tErr ? `Transkript YOK: ${tErr}` : 'Transkript: transkript.srt');
+  console.log(tErr ? `Transkript YOK: ${tErr}` : `Transkript (${motor}): transkript.srt`);
 }
 
 function yogun() {
@@ -165,4 +187,4 @@ function kare() {
   }
 }
 
-({ genel, yogun, kare }[cmd] || (() => die('komut: genel | yogun | kare')))();
+await ({ genel, yogun, kare }[cmd] || (() => die('komut: genel | yogun | kare')))();

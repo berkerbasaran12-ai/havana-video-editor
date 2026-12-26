@@ -1,6 +1,6 @@
 ---
 name: havana-video-editor
-description: Havana Dijital'in dikey konuşan kafa (talking-head) video kurgu sistemi. Kısa stil kodlarıyla (H10 C9 L4 X1 gibi) 9:16 kurgu yapar ve 109 stillik Türkçe görsel rehberi açar. Kullanıcı "videomu ... ile kurgula", "şu videoyu kurgula", "stilleri göster", "stil rehberini aç", "hangi stiller var" dediğinde, rehberden kopyalanmış bir prompt ya da stil kodları yapıştırdığında kullan. İngilizce istekler de olur ("edit my video with ...", "show me the styles").
+description: Havana Dijital'in dikey konuşan kafa (talking-head) video kurgu sistemi. Kısa stil kodlarıyla (H10 C9 L4 X1 gibi) 9:16 kurgu yapar ve 142 stillik Türkçe görsel rehberi açar. Kullanıcı "videomu ... ile kurgula", "şu videoyu kurgula", "stilleri göster", "stil rehberini aç", "hangi stiller var" dediğinde, rehberden kopyalanmış bir prompt ya da stil kodları yapıştırdığında kullan. İngilizce istekler de olur ("edit my video with ...", "show me the styles").
 ---
 
 # Havana Video Editor
@@ -33,9 +33,24 @@ Kuruluma başlamadan önce kısa bir stil kartı yaz (en fazla 6 satır): kodlar
 
 - Kesme, ses ve kontroller için `ffmpeg` ve `ffprobe`.
 - Altyazı, kart ve hareketli grafik için HyperFrames (HTML'den video). Claude Code'da: `/plugin marketplace add heygen-com/hyperframes`, sonra `/plugin install hyperframes@hyperframes`.
-- Kelime zamanlı transkript: `npx hyperframes transcribe audio.mp3 --json`.
+- Kelime zamanlı transkript: OpenAI Whisper API (aşağıdaki **Transkript** bölümü).
 - Kişiyi arka plandan kesmek ("arkanda" stilleri için gerekli): `npx hyperframes remove-background`.
 - Bir araç eksikse kullanıcıya kurulum için tek komutu söyle. Sormadan hiçbir şey kurma.
+
+## Transkript
+
+```
+node "<skill>/scripts/transkript.mjs" "<video|ses>" "<proje>/transkript" --dil tr --ipucu "Eee, şey... yani- yani <videodaki özel isimler>"
+```
+
+- Sadece mono ses OpenAI'ye gider, video yüklenmez. Kullanım OpenAI hesabından ücretlendirilir. Uzun ses sessizlikten bölünür.
+- Anahtar sırası: `--anahtar <dosya>`, `OPENAI_API_KEY`, `HAVANA_OPENAI_KEY_FILE` (anahtar dosyasının yolu), `~/.havana/openai-key.txt`. Anahtar yoksa kullanıcıdan bu dosyayı kendisinin oluşturmasını iste; anahtarı sohbete yazdırma.
+- Anahtarı ekrana, projeye, loga ya da repoya yazma.
+- Çıktı: `transkript.json` (`kelimeler`: `text`, `start`, `end`; `cumleler`) ve `transkript.srt`. Zamanlar saniye.
+- Whisper takılmaları ve tekrarları düzelterek yazabilir. İpucunu birebir konuşma üslubunda ver, tekrar çekimlerde metne tek başına güvenme.
+- Kelime zamanı kaba bir başlangıçtır: kesim noktasını sesin enerjisine bakarak sessizliğe oturt, kelimeyi ve cümle sonu nefesini kırpma.
+- Altyazı, söylenenle birebir olur; sadece yanlış duyulan kelimeler düzeltilir.
+- Anahtar istenmiyorsa yerel yol: `npx hyperframes transcribe audio.mp3 --json`.
 
 ## Adım adım kurgu
 
@@ -60,7 +75,7 @@ Kuruluma başlamadan önce kısa bir stil kartı yaz (en fazla 6 satır): kodlar
 
 ## Teslim
 
-Kullanıcıya dosyanın yerini, süresini, kullandığın kodları ve emin olmadığın her şeyi söyle. Sadece kararsız kaldığı kısım için 2–3 kısa alternatif öner.
+Kullanıcıya dosyanın yerini, süresini, kullandığın kodları ve emin olmadığın her şeyi söyle. Videoyu `havana:onizleme` skill'iyle not kutulu sayfada aç; kullanıcı notlarını orada yazsın. Sadece kararsız kaldığı kısım için 2–3 kısa alternatif öner.
 
 ## Bu skill'i geliştirmek
 
