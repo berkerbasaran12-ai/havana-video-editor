@@ -64,7 +64,7 @@ Her katmanı şu sorularla çöz:
 
 **Konum ve ölçü**
 - Ölçüleri 1080×1920'ye çevir: orijinal px × `olcek_1080`.
-- Güvenli alana göre yorumla: üst 220 px, alt 450 px, yanlar 35 px.
+- Güvenli alana göre yorumla: x 152–918, y 302–1618.
 - Yüzle ilişkisini de not et: yüzün üstünde mi, altında mı, arkasında mı?
 
 **Grafikler**

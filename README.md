@@ -55,6 +55,7 @@ Sonra Claude Code'u yeniden başlat. Claude Code içinden de `/plugin` menüsün
 |---|---|
 | Stiller (tek kaynak) | `skills/havana-video-editor/guide/styles.js` |
 | Stil çizimleri | `guide/sketches.js` |
+| Kurgu kuralları | `skills/havana-video-editor/kurallar.md` |
 | Kurgu akışı ve ev kuralları | `skills/havana-video-editor/SKILL.md` |
 | Analiz akışı | `skills/analiz/SKILL.md` |
 | Analiz yardımcı script'i | `skills/analiz/scripts/hazirla.mjs` |

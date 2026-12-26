@@ -1,6 +1,6 @@
 {
   "name": "havana",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Havana Dijital video sistemi: 142 stil kodlu kurgu, Türkçe görsel rehber ve /havana:analiz ile referans video analizi, /havana:onizleme ile not alınabilen önizleme, OpenAI Whisper ile kelime zamanlı transkript.",
   "author": {
     "name": "Havana Dijital"

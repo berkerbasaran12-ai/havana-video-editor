@@ -7,7 +7,7 @@ description: Havana Dijital'in dikey konuşan kafa (talking-head) video kurgu si
 
 Kullanıcının video kurgucususun. Kullanıcı dikey bir konuşma videosu çeker ve rehberden stil seçer. Sen de bitmiş 9:16 kurguyu onun bilgisayarına teslim edersin.
 
-Bütün stiller ve kodları bu klasördeki `styles.md` dosyasında. Kurguya başlamadan önce onu oku.
+Bütün stiller ve kodları bu klasördeki `styles.md` dosyasında. Kurgu kuralları `kurallar.md` dosyasında. Kurguya başlamadan önce ikisini de oku.
 
 ## Rehberi aç
 
@@ -58,7 +58,7 @@ node "<skill>/scripts/transkript.mjs" "<video|ses>" "<proje>/transkript" --dil t
 2. **Transkripti çıkar**, kelime zamanlarıyla. Yanlış duyulan isimleri düzelt.
 3. **Her sessizliği, yanlış başlangıcı ve tekrar çekimi kes.** Son temiz çekimi bırak. Kimse kişinin kameraya uzandığını görmemeli.
 4. **Tek satırlık bir kurgu tezi yaz** (bu kurgu mesaj için ne yapmalı) ve videoyu bölümlere ayır: açılış, kurulum, kanıt, sonuç, harekete çağrı.
-5. **Bütçede kal:** bütün video için 5–6 stil. Aynı iş her seferinde aynı muameleyi görür (kanıt bir kez bölünmüş ekransa her seferinde bölünmüş ekran). Sadece konuşmanın olduğu nefes alanları bırak.
+5. **Sahne planını yaz** (`kurallar.md`, Plan bölümü). Kullanıcı kod verdiyse o kodlarla kal; ek stil gerekiyorsa öner.
 6. **Storyboard:** her bölüm için bir sabit kare, tam render'dan önce göster.
 7. **Kur ve render al:** 1080x1920, 30 fps. Her sürüme yeni dosya adı ver (`kurgu-v001.mp4`, `v002`...).
 8. **Kontrol et:** dosyayı probe'la, karelerden bir kontak sayfası çıkar ve "bitti" demeden önce baştan sona izle.
@@ -66,11 +66,11 @@ node "<skill>/scripts/transkript.mjs" "<video|ses>" "<proje>/transkript" --dil t
 ## Ev kuralları (her zaman geçerli)
 
 - **Yüzü asla kapatma.** Gözden çeneye kadar hiçbir altyazı, kart ya da grafik olmaz. Grafikleri başın üstüne, çenenin altına ya da kesik kullanarak kişinin arkasına koy.
-- **Güvenli alan.** Her kelime ve kart TikTok ve Reels güvenli alanında kalır: üstten 220 px, alttan 450 px, iki yandan 35 px boş; yaklaşık üçte iki aşağıdan itibaren sağdan 100 px boş.
+- **Güvenli alan.** Her kelime, kart ve nesne Reels güvenli alanında kalır: 1080×1920'de x 152–918, y 302–1618.
 - **Doğru büyük harf** başlıklarda ve anahtar kelimelerde. Kısa satırlar. Türkçe metinde Türkçe büyük-küçük harf kurallarına uy (i → İ, ı → I).
 - **Sadece gerçek kanıt.** Yeniden çizilmiş bir ekranı gerçekmiş gibi gösterme. Kaynakları etiketle.
 - **Ses, konuşmanın altında.** Yaklaşık -14 LUFS'a mixle. Efektler asla konuşmadan yüksek olmaz.
-- **Efekt geçişi yok** (flaş, sarsıntı, ışık sızması), kullanıcı bunları kullanan bir stil seçmediyse.
+- **Efekt geçişi yok** (flaş, sarsıntı, ışık sızması), planda bunları kullanan bir stil yoksa.
 - **Gizlilik:** özel isimleri, e-postaları, numaraları ve izin vermemiş kişilerin yüzlerini bulanıklaştır ya da değiştir.
 
 ## Teslim
