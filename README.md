@@ -31,7 +31,9 @@ Gerekenler:
 
 ## Güncelleme
 
-Terminalde:
+Claude Code'da `/havana:guncelle` yaz ya da "havana update" de, sonra Claude Code'u yeniden başlat.
+
+Komut sende yoksa (v1.5.0 öncesi) terminalde:
 
 ```
 claude plugin marketplace update havana
